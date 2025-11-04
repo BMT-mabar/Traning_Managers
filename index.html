@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Simple QMS Guide for Managers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Slate & Indigo -->
+    <!-- Application Structure Plan: A tabbed, task-oriented SPA. The linear markdown guide is reorganized into four thematic tabs: 'Team & Resources', 'Process Ownership', 'Continuous Improvement', and 'Strategic Roles'. This structure is more usable for a manager who needs to quickly reference a specific responsibility (e.g., "What is my role in CAPA?") rather than read a linear document. JS is used to show/hide the content for the active tab. -->
+    <!-- Visualization & Content Choices: Report Info -> All sections / Goal -> Inform, Organize / Viz/Method -> Tabbed interface with content sections. (HTML/CSS/JS). Report Info -> Key Responsibilities (e.g., Training, NCR, CAPA) / Goal -> Inform / Viz/Method -> Grid of styled "cards" with Unicode icons (🎓, ❌, 🚀) / Interaction -> None / Justification -> Breaks up heavy text into scannable, visually distinct blocks, making responsibilities easier to find. Report Info -> CAPA Process / Goal -> Organize (Process) / Viz/Method -> An ordered list (HTML) inside the CAPA card / Interaction -> None / Justification -> Clearly visualizes the 3-step procedural flow for CAPA. No Chart.js needed as the source is purely qualitative/procedural. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #4f46e5; 
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .nav-button:not(.active):hover {
+            background-color: #eef2ff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-indigo-700 mb-2">👔 A Simple QMS Guide for Managers</h1>
+            <p class="text-lg text-slate-600">Your interactive guide to leadership, resources, and improvement.</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8">
+            <button data-tab="team" class="nav-button active w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-slate-200 text-indigo-700">
+                Team & Resources
+            </button>
+            <button data-tab="process" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-slate-200 text-indigo-700">
+                Process Ownership
+            </button>
+            <button data-tab="improve" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-slate-200 text-indigo-700">
+                Driving Improvement
+            </button>
+            <button data-tab="strategic" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-slate-200 text-indigo-700">
+                Strategic Roles
+            </button>
+        </nav>
+
+        <main>
+            
+            <section id="team" class="tab-content active">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-slate-700 mb-8">
+                        Your primary role as a manager is to lead your team. This section outlines your key responsibilities for ensuring your employees are properly trained, effective in their roles, and have the safe environment and tools they need to succeed.
+                    </p>
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Your #1 Responsibility: Your Team</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <div class="bg-indigo-50 p-6 rounded-lg shadow-sm border border-indigo-200">
+                            <span class="text-4xl mb-3 block">🎓</span>
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Training</h3>
+                            <p class="text-slate-700">You are responsible for identifying the training needs for your employees and ensuring they are properly trained <strong class="font-semibold">before</strong> performing any work.</p>
+                        </div>
+                        
+                        <div class="bg-indigo-50 p-6 rounded-lg shadow-sm border border-indigo-200">
+                            <span class="text-4xl mb-3 block">🧐</span>
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Evaluating Effectiveness</h3>
+                            <p class="text-slate-700">It is your responsibility to evaluate the effectiveness of your team's training. You must document how you verified their competence (e.g., by questioning, observation, or testing) on their Training Record Form (F-62-3).</p>
+                        </div>
+
+                        <div class="bg-indigo-50 p-6 rounded-lg shadow-sm border border-indigo-200">
+                            <span class="text-4xl mb-3 block">🏛️</span>
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Resources</h3>
+                            <p class="text-slate-700">You must ensure your team has the proper infrastructure, equipment, and a safe work environment to perform their jobs correctly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="process" class="tab-content">
+                 <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-slate-700 mb-8">
+                        As a manager, you are the owner of your department's processes. This section covers your active responsibilities during audits, your authority in deciding what to do with nonconforming products, and your role in approving changes.
+                    </p>
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Owning Your Processes</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">📋</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Internal Audits</h3>
+                            <p class="text-slate-700">Your department will be audited. You are responsible for cooperating with the auditor and for taking action <strong class="font-semibold">"without undue delay"</strong> to correct any nonconformities (findings) discovered in your area.</p>
+                        </div>
+                        
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">❌</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Nonconforming Product (NCR)</h3>
+                            <p class="text-slate-700">You are a member of the Material Review Board (MRB). You are responsible for evaluating the nonconformance and deciding on the official disposition (e.g., <strong class="font-semibold">"Use As Is," "Rework," or "Scrap"</strong>).</p>
+                        </div>
+
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">🔄</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Change Control (ECO)</h3>
+                            <p class="text-slate-700">You are a member of the Change Control Board (CCB). You must review proposed changes and evaluate their impact on product safety, performance, and regulatory requirements.</p>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+            
+            <section id="improve" class="tab-content">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-slate-700 mb-8">
+                        A core part of your leadership role is to drive continuous improvement. This involves actively participating in investigating problems, implementing solutions (CAPA), managing risk, and responding to customer feedback.
+                    </p>
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Driving Improvement</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                        <div class="md:col-span-2 bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">🚀</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">CAPA (Corrective and Preventive Action)</h3>
+                            <p class="text-slate-700 mb-4">You are a primary owner for CAPAs. You are responsible for:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-lg">
+                                <li>Investigating problems to find the <strong class="font-semibold">true root cause.</strong></li>
+                                <li>Developing and documenting a <strong class="font-semibold">Corrective Action Plan.</strong></li>
+                                <li><strong class="font-semibold">Implementing</strong> the approved actions with your team.</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">⚖️</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Risk Management</h3>
+                            <p class="text-slate-700">You are a member of the Risk Management Team. You must review complaints, nonconformances, and changes to see if they introduce a new risk or affect an existing one.</p>
+                        </div>
+
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200 md:col-start-2">
+                            <span class="text-4xl mb-3 block">🗣️</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Complaints</h3>
+                            <p class="text-slate-700">When a customer complaint is received, you are responsible for assisting the QA/RA Manager in the investigation to determine its root cause.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strategic" class="tab-content">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-slate-700 mb-8">
+                        Beyond day-to-day operations, you have strategic responsibilities that shape the company's direction. This includes providing data for high-level management reviews, selecting suppliers, and, for R&D, managing the entire design lifecycle.
+                    </p>
+                    
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Your Role in Management & Purchasing</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">📊</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Management Review</h3>
+                            <p class="text-slate-700">You are responsible for preparing and providing data and reports on your department's performance (e.g., NCR trends, audit results, KPIs) to be used as inputs for the Management Review meeting.</p>
+                        </div>
+                        <div class="bg-slate-100 p-6 rounded-lg shadow-sm border border-slate-200">
+                            <span class="text-4xl mb-3 block">🚚</span>
+                            <h3 class="text-2xl font-semibold text-slate-800 mb-2">Suppliers</h3>
+                            <p class="text-slate-700">You are responsible for helping to evaluate and select new suppliers based on their ability to meet BMT's requirements.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Specific R&D Management Roles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-indigo-50 p-6 rounded-lg shadow-sm border border-indigo-200">
+                            <span class="text-4xl mb-3 block">👷</span>
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Project Manager</h3>
+                            <p class="text-slate-700">You are responsible for the <strong class="font-semibold">entire design project</strong>, including creating the Design Plan, defining Design Inputs (requirements), creating Design Outputs (drawings, specifications), and conducting formal Design Reviews.</p>
+                        </div>
+                        <div class="bg-indigo-50 p-6 rounded-lg shadow-sm border border-indigo-200">
+                            <span class="text-4xl mb-3 block">🔬</span>
+                            <h3 class="text-2xl font-semibold text-indigo-800 mb-2">CTO/VP R&D</h3>
+                            <p class="text-slate-700">You have <strong class="font-semibold">ultimate responsibility</strong> for all development activities, including approving the Design & Development Plan, approving design inputs, and approving the final design verification and validation results.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            function showTab(tabId) {
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+
+                navButtons.forEach(button => {
+                    if (button.dataset.tab === tabId) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showTab(button.dataset.tab);
+                });
+            });
+
+            showTab('team');
+        });
+    </script>
+
+</body>
+</html>
